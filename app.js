@@ -13,12 +13,12 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "PASTE_YOUR_FIREBASE_API_KEY_HERE",
+  apiKey: "AIzaSyDUXWOIgFzy8PlcTSS6xGK0vzdZQtvTDW8",
   authDomain: "quick-drop-local.firebaseapp.com",
   projectId: "quick-drop-local",
   storageBucket: "quick-drop-local.firebasestorage.app",
   messagingSenderId: "1035987622256",
-  appId: "PASTE_YOUR_FIREBASE_APP_ID_HERE",
+  appId: "1:1035987622256:web:7cbbfbe2fb96a45daf97b5",
   measurementId: "G-ZD63ENTXLD"
 };
 
