@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Quick On Door — Delivery in Minutes</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0c831f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Phone Login Screen -->
+  <section id="loginScreen" class="login-screen">
+    <div class="login-hero">
+      <div class="hero-pill">⚡ Blink-Fast Local Delivery</div>
+      <h1 class="hero-brand">Quick On <span>Door</span></h1>
+      <p class="hero-sub">Fresh groceries, dairy, snacks &amp; daily essentials delivered right to your doorstep.</p>
+      <div class="hero-badges">
+        <span>🥦 Real Fresh Items</span>
+        <span>🚀 Live Tracking</span>
+        <span>📍 Local Stores</span>
+      </div>
+    </div>
+
+    <div class="login-card">
+      <h2>Sign in with Mobile</h2>
+      <p class="login-hint">Enter your 10-digit Indian mobile number to continue</p>
+
+      <form id="loginForm" class="login-form">
+        <div class="phone-input-group">
+          <span class="country-code">🇮🇳 +91</span>
+          <input
+            id="phoneInput"
+            type="tel"
+            inputmode="numeric"
+            maxlength="10"
+            placeholder="9876543210"
+            autocomplete="tel-national"
+            required
+          />
+        </div>
+
+        <input
+          id="nameInput"
+          type="text"
+          maxlength="40"
+          placeholder="Your name (optional)"
+          autocomplete="name"
+        />
+
+        <button type="submit" id="loginSubmitBtn" class="btn-primary btn-full">
+          Continue to Quick On Door →
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Main Storefront App -->
+  <div id="appShell" class="app-shell hidden">
+    <!-- Top Sticky Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div id="brandTapZone" class="brand-zone" title="Quick On Door">
+          <div class="brand-mark">⚡</div>
+          <div class="brand-text-wrap">
+            <div class="brand-title">Quick On <span>Door</span></div>
+            <div class="delivery-eta">Delivery in <strong>10–15 mins</strong></div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="ordersBtn" type="button" class="chip-btn">
+            📦 Orders <span id="activeOrderDot" class="dot hidden"></span>
+          </button>
+          <button id="userBadgeBtn" type="button" class="user-pill" title="Account">
+            <span id="userPhoneLabel">+91</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Input -->
+      <div class="search-wrap">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search milk, bread, apples, chips, atta..."
+            autocomplete="off"
+          />
+          <button id="clearSearchBtn" type="button" class="clear-search hidden" aria-label="Clear search">✕</button>
+        </div>
+      </div>
+
+      <!-- Category Pills -->
+      <nav id="categoryBar" class="category-bar" aria-label="Categories"></nav>
+    </header>
+
+    <!-- Promo Banner -->
+    <section class="promo-strip">
+      <div class="promo-card">
+        <div>
+          <span class="promo-tag">LOCAL SUPER-SAVER</span>
+          <h3>Fresh &amp; Fast Essentials</h3>
+          <p>Tap ADD to build your basket • Track orders live</p>
+        </div>
+        <div class="promo-badge-box">10–15m</div>
+      </div>
+    </section>
+
+    <!-- Live Order Banner -->
+    <section id="liveOrderStrip" class="live-order-strip hidden">
+      <div class="live-order-card" id="openOrdersFromBanner">
+        <div class="live-pulse-wrap">
+          <span class="live-pulse"></span>
+          <div>
+            <div class="live-order-title" id="liveOrderTitle">Order in progress</div>
+            <div class="live-order-sub" id="liveOrderSub">Tap to view live tracking</div>
+          </div>
+        </div>
+        <span class="live-arrow">Track →</span>
+      </div>
+    </section>
+
+    <!-- Catalog Grid -->
+    <main class="catalog-main">
+      <div class="section-head">
+        <h2 id="catalogHeading">All Products</h2>
+        <span id="productCount" class="product-count"></span>
+      </div>
+      <div id="productGrid" class="product-grid"></div>
+    </main>
+
+    <!-- Floating Bottom Cart Bar -->
+    <div id="floatingCartBar" class="floating-cart-wrap hidden">
+      <button id="openCartBtn" type="button" class="floating-cart-bar">
+        <div class="cart-left">
+          <span class="cart-badge" id="cartTotalQty">0</span>
+          <div class="cart-meta">
+            <span class="cart-label">View Cart</span>
+            <span class="cart-sub" id="cartItemSummary">0 items</span>
+          </div>
+        </div>
+        <div class="cart-right">
+          <span class="cart-amount" id="cartSubtotal">₹0</span>
+          <span class="cart-cta">Checkout →</span>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- Cart & Checkout Modal -->
+  <div id="cartModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="cartModalTitle">Your Cart</h3>
+        <button id="closeCartBtn" type="button" class="icon-close" aria-label="Close cart">✕</button>
+      </div>
+
+      <div id="cartItemsList" class="modal-body cart-items-list"></div>
+
+      <div id="checkoutSection" class="checkout-box">
+        <label class="field-label" for="addressInput">Delivery Address</label>
+        <textarea
+          id="addressInput"
+          rows="2"
+          placeholder="House / Flat no., Street, Landmark, Area..."
+          required
+        ></textarea>
+
+        <div class="bill-summary">
+          <div class="bill-row">
+            <span>Item Total</span>
+            <span id="billItemsTotal">₹0</span>
+          </div>
+          <div class="bill-row">
+            <span>Delivery Fee</span>
+            <span id="billDeliveryFee">₹15</span>
+          </div>
+          <div class="bill-row total">
+            <span>To Pay</span>
+            <span id="billGrandTotal">₹0</span>
+          </div>
+        </div>
+
+        <button id="placeOrderBtn" type="button" class="btn-primary btn-full">
+          Place Order • Live Tracking
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Orders & Live Tracking Modal -->
+  <div id="ordersModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ordersModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="ordersModalTitle">My Orders &amp; Live Status</h3>
+        <button id="closeOrdersBtn" type="button" class="icon-close" aria-label="Close orders">✕</button>
+      </div>
+      <div id="ordersList" class="modal-body orders-list"></div>
+    </div>
+  </div>
+
+  <!-- Account Modal -->
+  <div id="accountModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
+    <div class="modal-sheet compact-sheet">
+      <div class="modal-header">
+        <h3 id="accountModalTitle">Account</h3>
+        <button id="closeAccountBtn" type="button" class="icon-close" aria-label="Close account">✕</button>
+      </div>
+      <div class="modal-body account-body">
+        <div class="account-card">
+          <div id="accountNameText" class="account-name">Quick On Door Member</div>
+          <div id="accountPhoneText" class="account-phone">+91</div>
+        </div>
+        <button id="logoutBtn" type="button" class="btn-danger btn-full">Switch Number / Log Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Secret PIN Modal (PIN: 8285) -->
+  <div id="pinModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="modal-sheet compact-sheet">
+      <div class="modal-header">
+        <h3 id="pinModalTitle">Owner Access</h3>
+        <button id="closePinBtn" type="button" class="icon-close" aria-label="Close PIN modal">✕</button>
+      </div>
+      <form id="pinForm" class="modal-body pin-body">
+        <p class="login-hint">Enter 4-digit owner PIN to unlock admin controls</p>
+        <input
+          id="pinInput"
+          type="password"
+          inputmode="numeric"
+          maxlength="4"
+          placeholder="••••"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="btn-primary btn-full">Unlock Admin Panel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hidden Owner Admin Panel -->
+  <div id="adminModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-sheet admin-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 id="adminModalTitle">🛠️ Quick On Door Owner Admin</h3>
+          <span class="admin-sub">Live Firestore Catalog &amp; Order Control</span>
+        </div>
+        <div class="admin-head-actions">
+          <button id="lockAdminBtn" type="button" class="chip-btn danger-chip">Lock</button>
+          <button id="closeAdminBtn" type="button" class="icon-close" aria-label="Close admin panel">✕</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button id="tabOrders" type="button" class="admin-tab active">Live Orders</button>
+        <button id="tabProducts" type="button" class="admin-tab">Add / Manage Items</button>
+        <button id="tabStats" type="button" class="admin-tab">Today &amp; Profit</button>
+      </div>
+
+      <div id="adminOrdersView" class="modal-body admin-body"></div>
+
+      <div id="adminProductsView" class="modal-body admin-body hidden">
+        <form id="addProductForm" class="admin-form">
+          <h4>Add New Product</h4>
+          <input id="prodName" type="text" placeholder="Product name (e.g. Fresh Dairy Milk 500ml)" required />
+          <div class="two-col">
+            <input id="prodPrice" type="number" min="1" step="1" placeholder="Selling Price (₹)" required />
+            <input id="prodMrp" type="number" min="1" step="1" placeholder="MRP / Cost Ref (₹)" />
+          </div>
+          <div class="two-col">
+            <input id="prodUnit" type="text" placeholder="Unit (e.g. 500 ml, 1 kg)" required />
+            <select id="prodCategory">
+              <option value="Dairy & Bread">Dairy &amp; Bread</option>
+              <option value="Fruits & Veggies">Fruits &amp; Veggies</option>
+              <option value="Snacks & Munchies">Snacks &amp; Munchies</option>
+              <option value="Cold Drinks & Juice">Cold Drinks &amp; Juice</option>
+              <option value="Atta, Rice & Dal">Atta, Rice &amp; Dal</option>
+              <option value="Daily Essentials">Daily Essentials</option>
+            </select>
+          </div>
+          <input id="prodImage" type="url" placeholder="Real photo URL (https://...)" />
+          <div class="two-col">
+            <input id="prodBadge" type="text" placeholder="Tag (e.g. 12 MINS)" value="12 MINS" />
+            <input id="prodEmoji" type="text" maxlength="4" placeholder="Fallback tag/emoji" value="QD" />
+          </div>
+          <button type="submit" class="btn-primary btn-full">+ Publish Product</button>
+        </form>
+
+        <h4 class="admin-list-title">Store Catalog Items</h4>
+        <div id="adminProductList" class="admin-product-list"></div>
+      </div>
+
+      <div id="adminStatsView" class="modal-body admin-body hidden"></div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
